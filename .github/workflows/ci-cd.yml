@@ -64,8 +64,8 @@ jobs:
           context: ./${{ matrix.service }}
           push: true
           tags: |
-            ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ github.event.repository.name }}-${{ matrix.service }}:latest
-            ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ github.event.repository.name }}-${{ matrix.service }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.OWNER_LC }}/${{ github.event.repository.name }}-${{ matrix.service }}:latest
+            ${{ env.REGISTRY }}/${{ env.OWNER_LC }}/${{ github.event.repository.name }}-${{ matrix.service }}:${{ github.sha }}
           provenance: false
           sbom: false
 
@@ -90,6 +90,7 @@ jobs:
           TARGET_BRANCH: ${{ env.TARGET_BRANCH }}
         run: |
           set -euo pipefail
+          OWNER="${OWNER,,}"
 
           # ---- Git identity & credentials
           git config --global user.name  "GitHub Actions"
